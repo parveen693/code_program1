@@ -1,0 +1,55 @@
+package com.tap;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class Program1 {
+
+	private static String URL="jdbc:mysql://localhost:3306/jdbcjun";
+	private static String USERNAME="root";
+	private static String PASSWORD="Parveen@gagguturu";
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		try {
+		//Load the Driver
+		Class.forName("com.mysql.cj.jdbc.Driver");
+		
+		//System.out.println("Diver is Loaded");
+		//Establish the connection
+		Connection con = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+		
+		//System.out.println(con+" Connection is established");
+		//Create a SQL Statement
+		Statement stmt = con.createStatement();
+		
+		//Execute SQL Statement
+		ResultSet res = stmt.executeQuery("Select*from employee");
+		
+		//System.out.println(res);
+		System.out.println("--------------------------------------------------------------------");
+		
+		//process the result
+		while(res.next()) {
+			int id = res.getInt("id");
+			String name = res.getString("name");
+			String email = res.getString("email");
+			String dept = res.getString("department");
+			int salary = res.getInt("salary");
+			
+			
+			System.out.printf("| %-3d| %13s| %-25s| %-10s| %-7d|\n", id , name , email , dept, salary );
+		}
+		System.out.println("--------------------------------------------------------------------");
+		
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+
+	}
+
+}
